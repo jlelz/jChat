@@ -13,21 +13,31 @@ local GetQuestLogTitle = GetQuestLogTitle
 --  @return void
 function QUESTS:RebuildQuests()
     self.ActiveQuests = {}
-    local NumEntries,NumQuests
+    local NumEntries, NumQuests
+    
     if( C_QuestLog and C_QuestLog.GetNumQuestLogEntries ) then
         NumEntries,NumQuests = C_QuestLog.GetNumQuestLogEntries()
     else
         NumEntries,NumQuests = GetNumQuestLogEntries()
     end
-    local QuestTitle
-    for i=1, NumEntries do
-        if( C_QuestLog and C_QuestLog.GetTitleForQuestID ) then
-            QuestTitle = C_QuestLog.GetTitleForQuestID( i )
+
+    for i = 1, NumEntries do
+        local QuestTitle, IsHeader
+        
+        if( C_QuestLog and C_QuestLog.GetInfo ) then
+            local Info = C_QuestLog.GetInfo( i )
+            if( Info ) then
+                QuestTitle = Info.title
+                IsHeader = Info.isHeader
+            end
         else
-            QuestTitle,_,_,IsHeader = GetQuestLogTitle( i )
+            QuestTitle, _, _, IsHeader = GetQuestLogTitle(i)
         end
-        if( QuestTitle ) then
-            self.ActiveQuests[ Library:Minify( QuestTitle ) ] = Library:Minify( QuestTitle )
+
+        -- Ignore zone headers and hidden/empty entries
+        if( QuestTitle and not IsHeader ) then
+            local Minified = Library:Minify( QuestTitle )
+            self.ActiveQuests[ Minified ] = Minified
         end
     end
 end
