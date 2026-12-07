@@ -392,7 +392,7 @@ function CONFIG:FormatOps()
             },
             name = 'Timestamps',
             desc = 'Timestamp format',
-            arg = 'showTimestamps',
+            arg = 'ShowTimestamps',
         },
         TimeColor = {
             type = 'color',
