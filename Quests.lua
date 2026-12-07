@@ -5,7 +5,6 @@ local DB = ADDON:GetModule( 'database' )
 local QUESTS = ADDON:NewModule( 'quests','AceEvent-3.0' )
 
 local C_QuestLog = C_QuestLog
-local GetQuestLogTitle = GetQuestLogTitle
 
 --
 --  Rebuild Quest Watch
@@ -50,10 +49,12 @@ end
 function QUESTS:QUEST_ACCEPTED( Event,... )
 	local QuestId = tonumber( select( 1,... ) )
 	if( QuestId and QuestId > 0 ) then
-	    local QuestTitle = Library:Minify( C_QuestLog.GetTitleForQuestID( QuestId ) )
-	    if( QuestTitle ) then
-	        self.ActiveQuests[ QuestTitle ] = QuestTitle
-	    end
+        if( C_QuestLog and C_QuestLog.GetTitleForQuestID ) then
+    	    local QuestTitle = Library:Minify( C_QuestLog.GetTitleForQuestID( QuestId ) )
+    	    if( QuestTitle ) then
+    	        self.ActiveQuests[ QuestTitle ] = QuestTitle
+    	    end
+        end
 	end
 end
 

@@ -8,7 +8,6 @@ local APP = ADDON:NewModule( 'app' )
 
 local CreateColor = CreateColor
 local TimeUtil = TimeUtil
-local BetterDate = BetterDate
 local ChatTypeInfo = ChatTypeInfo
 local C_ChatInfo = C_ChatInfo
 
